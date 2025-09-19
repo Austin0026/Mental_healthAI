@@ -1,3 +1,17 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "bot-avatar",
+      "description": "A calm and soothing abstract shape representing the chatbot.",
+      "imageUrl": "https://picsum.photos/seed/100/40/40",
+      "imageHint": "calm abstract"
+    },
+    {
+      "id": "user-avatar",
+      "description": "A simple and neutral user avatar.",
+      "imageUrl": "https://picsum.photos/seed/101/40/40",
+      "imageHint": "neutral avatar"
+    }
+  ]
 }
