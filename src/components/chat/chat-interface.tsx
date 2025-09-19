@@ -14,6 +14,8 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ChatMessageBubble } from './chat-message';
 import { Form, FormControl, FormField, FormItem } from '../ui/form';
+import { MainSidebar } from '../layout/main-sidebar';
+import { SidebarProvider } from '../ui/sidebar';
 
 const chatSchema = z.object({
   message: z.string().min(1),
@@ -71,43 +73,51 @@ export function ChatInterface() {
   };
 
   return (
-    <div className="flex h-full w-full max-w-4xl flex-col bg-card rounded-lg shadow-sm">
-      <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-        <div className="space-y-6">
-          {messages.map((message) => (
-            <ChatMessageBubble key={message.id} {...message} />
-          ))}
-          {isPending && (
-            <ChatMessageBubble id="thinking" role="assistant" content="Thinking..." isLoading />
-          )}
-        </div>
-      </ScrollArea>
-      <div className="border-t p-4">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-2">
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem className="flex-1">
-                  <FormControl>
-                    <Input
-                      placeholder="Type your message..."
-                      autoComplete="off"
-                      {...field}
-                      disabled={isPending}
-                    />
-                  </FormControl>
-                </FormItem>
+    <SidebarProvider>
+      <div className="flex h-[calc(100vh-4rem)] w-full max-w-5xl overflow-hidden rounded-lg border bg-card/70 shadow-lg backdrop-blur-xl">
+        <MainSidebar />
+        <div className="flex flex-1 flex-col">
+          <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
+            <div className="mx-auto max-w-3xl space-y-6">
+              {messages.map((message) => (
+                <ChatMessageBubble key={message.id} {...message} />
+              ))}
+              {isPending && (
+                <ChatMessageBubble id="thinking" role="assistant" content="Thinking..." isLoading />
               )}
-            />
-            <Button type="submit" size="icon" disabled={isPending}>
-              <SendHorizontal />
-              <span className="sr-only">Send</span>
-            </Button>
-          </form>
-        </Form>
+            </div>
+          </ScrollArea>
+          <div className="border-t bg-card/50 p-4">
+            <div className="mx-auto max-w-3xl">
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center gap-2">
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem className="flex-1">
+                        <FormControl>
+                          <Input
+                            placeholder="Type your message..."
+                            autoComplete="off"
+                            {...field}
+                            disabled={isPending}
+                            className="bg-background/80"
+                          />
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" size="icon" disabled={isPending}>
+                    <SendHorizontal />
+                    <span className="sr-only">Send</span>
+                  </Button>
+                </form>
+              </Form>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </SidebarProvider>
   );
 }

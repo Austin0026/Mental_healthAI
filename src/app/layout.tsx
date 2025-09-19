@@ -25,10 +25,8 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <MainLayout>{children}</MainLayout>
-        </SidebarProvider>
         <Toaster />
+        {children}
       </body>
     </html>
   );

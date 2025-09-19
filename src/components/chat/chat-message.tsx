@@ -24,9 +24,9 @@ export function ChatMessageBubble({
       {isAssistant && <ChatAvatar role="assistant" />}
       <div
         className={cn(
-          'max-w-md rounded-lg px-4 py-3 text-sm shadow-sm',
+          'max-w-xl rounded-lg px-4 py-3 text-sm shadow-sm',
           isAssistant
-            ? 'bg-background rounded-bl-none'
+            ? 'bg-card text-card-foreground rounded-bl-none'
             : 'bg-primary text-primary-foreground rounded-br-none'
         )}
       >

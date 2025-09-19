@@ -6,7 +6,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen">
       <MainSidebar />
       <SidebarInset>
-        <div className="min-h-screen w-full">
+        <div className="min-h-screen w-full bg-background/80">
           {children}
         </div>
       </SidebarInset>

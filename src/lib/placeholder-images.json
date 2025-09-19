@@ -12,6 +12,12 @@
       "description": "A simple and neutral user avatar.",
       "imageUrl": "https://picsum.photos/seed/101/40/40",
       "imageHint": "neutral avatar"
+    },
+    {
+      "id": "chat-background",
+      "description": "A calming background image for the chat interface, like a serene landscape.",
+      "imageUrl": "https://picsum.photos/seed/102/1920/1080",
+      "imageHint": "serene landscape"
     }
   ]
 }
