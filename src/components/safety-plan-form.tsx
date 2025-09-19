@@ -1,6 +1,6 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import { useEffect } from 'react';
 import { generateSafetyPlanAction } from '@/lib/actions';
 import { Label } from './ui/label';
@@ -40,7 +40,7 @@ function SubmitButton() {
 }
 
 export function SafetyPlanForm() {
-  const [state, formAction] = useFormState(generateSafetyPlanAction, initialState);
+  const [state, formAction] = useActionState(generateSafetyPlanAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
